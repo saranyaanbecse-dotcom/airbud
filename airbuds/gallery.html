@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery</title>
+     <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+ <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+  *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI", sans-serif;
+}
+
+body{
+    background:#fff;
+    color:#111;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 60px;
+    border-bottom:1px solid #ddd;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo img{
+    width:55px;
+    border-radius:50%;
+}
+
+.logo span{
+    font-size:22px;
+    font-weight:600;
+    color:#2f73ff;
+}
+
+/* Menu */
+.menu{
+    display:flex;
+    gap:35px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:#000;
+    font-size:18px;
+    position:relative;
+}
+
+.menu a.active{
+    color:#2f73ff;
+}
+
+.menu a.active::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-8px;
+    width:100%;
+    height:4px;
+    background:#2f73ff;
+    border-radius:5px;
+}
+
+/* Right */
+.nav-right{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.search-box{
+    position:relative;
+}
+
+.search-box input{
+    padding:10px 40px 10px 15px;
+    border:1.5px solid #111;
+    border-radius:8px;
+    outline:none;
+}
+
+.search-box i{
+    position:absolute;
+    right:12px;
+    top:50%;
+    transform:translateY(-50%);
+}
+
+
+.profile{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    object-fit:cover;
+}
+.nav-icons i {
+    font-size: 28px;
+    color: black;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-left: 20px;
+}
+
+.nav-icons i:hover {
+    color: #ff2c1f;
+}
+
+/* Section Wrapper */
+    .gallery-section {
+        max-width: 1200px;
+        margin: 80px auto;
+        padding: 0 20px;
+    }
+
+    /* Heading */
+    .gallery-header {
+        text-align: center;
+        margin-bottom: 70px;
+    }
+
+    .gallery-header h2 {
+        font-size: 36px;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .gallery-header p {
+        max-width: 650px;
+        margin: auto;
+        font-size: 18px;
+        line-height: 1.6;
+        color: #444;
+    }
+
+    /* Content Layout */
+    .gallery-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 60px;
+    }
+
+    /* Left Text */
+    .gallery-text h3 {
+        font-size: 22px;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .gallery-text p {
+        font-size: 18px;
+        line-height: 1.7;
+        color: #333;
+        margin-bottom: 50px;
+        max-width: 420px;
+    }
+
+    /* Image */
+    .gallery-image img {
+        width: 100%;
+        height: 520px;
+        object-fit: cover;
+        border-radius: 25px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+        .gallery-content {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        .gallery-text p {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .gallery-image img {
+            height: 380px;
+        }
+    }
+
+
+    /* Section */
+.showcase {
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 0 20px;
+}
+
+/* Top layout */
+.showcase-top {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 70px;
+}
+
+/* Text blocks */
+.showcase-text h3 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.showcase-text p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #333;
+}
+
+/* Center product */
+.center-product {
+    text-align: center;
+}
+
+.center-product img {
+    width: 100%;
+    max-width: 380px;
+}
+
+.center-product h2 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-top: 25px;
+}
+
+/* Bottom products */
+.showcase-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    margin-top: 40px;
+}
+
+/* Product card */
+.product-card {
+    text-align: center;
+}
+
+.product-card img {
+    width: 100%;
+    max-width: 260px;
+}
+
+.product-card h3 {
+    font-size: 24px;
+    margin-top: 20px;
+}
+
+/* Review */
+.review {
+    text-align: center;
+}
+
+.review h3 {
+    font-size: 28px;
+    color: #2f76ff;
+    margin-bottom: 20px;
+}
+
+.review .rating {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.star {
+    font-size: 60px;
+    color: #2f76ff;
+}
+
+.score {
+    font-size: 44px;
+    font-weight: 600;
+    color: #2f76ff;
+}
+
+.review p {
+    margin-top: 10px;
+    font-size: 18px;
+    color: #2f76ff;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .showcase-top {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .showcase-bottom {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+}
+
+.footer {
+        background: #2f7cf6;
+        color: #fff;
+        padding: 60px 60px 25px;
+    }
+
+    .footer-container {
+        max-width: 1200px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 1.2fr 1fr 1fr 1.2fr;
+        gap: 40px;
+        align-items: start;
+    }
+
+    /* Left logo */
+    .footer-logo img {
+        width: 140px;
+        border-radius: 50%;
+        margin-bottom: 15px;
+    }
+
+    .brand-name {
+        font-size: 28px;
+        font-weight: bold;
+        font-style: italic;
+        color: #000;
+    }
+
+    /* Headings */
+    .footer h4 {
+        font-size: 22px;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    .footer ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .footer ul li {
+        margin-bottom: 12px;
+        font-size: 18px;
+        cursor: pointer;
+    }
+
+    .footer ul li:hover {
+        text-decoration: underline;
+    }
+
+    /* Contact */
+    .contact-info p {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+
+    .social-icons {
+        margin-top: 20px;
+        display: flex;
+        gap: 15px;
+    }
+
+    .social-icons a {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #000;
+        font-size: 20px;
+        text-decoration: none;
+    }
+
+    .footer-bottom {
+        text-align: center;
+        margin-top: 40px;
+        font-size: 16px;
+    }
+
+    .footer-bottom a {
+        color: #000;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+        .footer-container {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .footer-container {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        .social-icons {
+            justify-content: center;
+        }
+    }
+
+</style>
+</head>
+<body>
+    <!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">
+        <img src="logo.jpg" alt="logo">
+        <span>Airnew</span>
+    </div>
+
+    <div class="menu">
+        <a href="home.html">Home</a>
+        <a href="product.html" >Products</a>
+        <a href="gallery.html" class="active">Gallery</a>
+        <a href="blog.html">Blogs</a>
+        <a href="contact.html">Contact us</a>
+        <a href="aboutus.html">About us</a>
+    </div>
+
+    <div class="nav-right">
+        <div class="search-box">
+            <input type="text" placeholder="Search">
+            <i class="fa fa-search"></i>
+        </div>
+  <div class="nav-icons">
+        <img src="Photo by Clem Onojeghuo.jpg" width="40px">
+    <a href="wishlist.html" class="nav-icon">
+        <i class="bi bi-heart"></i>
+    </a>
+
+    <a href="cart.html" class="nav-icon">
+        <i class="bi bi-cart"></i>
+    </a>
+
+    <a href="notification.html" class="nav-icon">
+        <i class="bi bi-bell"></i>
+    </a>
+</div>
+        
+    </div>
+</nav>
+<section class="gallery-section">
+
+    <!-- Header -->
+    <div class="gallery-header">
+        <h2>Our Airpad Gallery</h2>
+        <p>
+            Discover the sleek design, premium build, and ultimate comfort of AirPad
+            through our curated gallery.
+        </p>
+    </div>
+
+    <!-- Content -->
+    <div class="gallery-content">
+
+        <!-- Left Text -->
+        <div class="gallery-text">
+            <h3>In-Use Gallery</h3>
+            <p>
+                Stay Connected Anytime, Anywhere<br>
+                AirPad Moves With Your Lifestyle
+            </p>
+
+            <h3>Close-up Details</h3>
+            <p>
+                Precision Engineering, Inside & Out<br>
+                Every Curve Designed for You
+            </p>
+        </div>
+
+        <!-- Right Image -->
+        <div class="gallery-image">
+            <img src="image 67.jpg"
+                 alt="Airpad Headphones">
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="showcase">
+
+    <!-- TOP -->
+    <div class="showcase-top">
+
+        <!-- Left -->
+        <div class="showcase-text">
+            <h3>Lifestyle Shots</h3>
+            <p>
+                Seamless Fit for Work, Play & Travel<br>
+                Your Everyday Comfort Partner
+            </p>
+        </div>
+
+        <!-- Center -->
+        <div class="center-product">
+            <img src="bud.png" alt="Airpad 3rd Gen">
+            <h2>Airpad 3rd Generation</h2>
+        </div>
+
+        <!-- Right -->
+        <div class="showcase-text">
+            <h3>Product Showcase</h3>
+            <p>
+                Minimalist Design, Maximum Impact<br>
+                Crafted for Elegance & Durability
+            </p>
+        </div>
+
+    </div>
+
+    <!-- BOTTOM -->
+    <div class="showcase-bottom">
+
+        <!-- Left product -->
+        <div class="product-card">
+            <img src="image 82.jpg" alt="Airpad Max Pro">
+            <h3>Airpad Max Pro</h3>
+        </div>
+
+        <!-- Review -->
+        <div class="review">
+            <h3>Review</h3>
+            <div class="rating">
+                <div class="star">★</div>
+                <div class="score">4.8</div>
+            </div>
+            <p>( 345 Reviews )</p>
+        </div>
+
+        <!-- Right product -->
+        <div class="product-card">
+            <img src="air.png" alt="Airpad Max">
+            <h3>Airpad Max</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<footer class="footer">
+    <div class="footer-container">
+
+        <!-- Logo -->
+        <div class="footer-logo">
+            <img src="logo.jpg" alt="Airnew">
+            <div class="brand-name">Airnew</div>
+        </div>
+
+        <!-- Customer Service -->
+        <div>
+            <h4>Customer service</h4>
+            <ul>
+                <li>My Account</li>
+                <li>Checkup</li>
+                <li>FAQ</li>
+                <li>Return</li>
+            </ul>
+        </div>
+
+        <!-- Company -->
+        <div>
+            <h4>Company</h4>
+            <ul>
+                <li>About us</li>
+                <li>Blogs</li>
+                <li>Contact us</li>
+                <li>policy</li>
+            </ul>
+        </div>
+
+        <!-- Info -->
+        <div>
+            <h4>Our information</h4>
+            <ul>
+                <li>Privacy</li>
+                <li>Terms & Condition</li>
+                <li>Customer Feed back</li>
+            </ul>
+
+            <div class="contact-info">
+                <p><strong>Mobile:</strong> 123-456-789</p>
+                <p><strong>Email:</strong> Airnew@gmail.com</p>
+                <p><strong>Address:</strong> 12, north city-001</p>
+            </div>
+
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2025 airnew.co. All rights reserved.<br>
+        <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+    </div>
+</footer>
+</body>
+</html>
